@@ -1,18 +1,20 @@
 from smolagents import (
     CodeAgent,
     DuckDuckGoSearchTool,
-    FinalAnswerTool,
     InferenceClientModel,
     load_tool,
     tool,
-    GradioUI
 )
 import datetime
 import requests
 import pytz
 import yaml
+from tools.final_answer import FinalAnswerTool
+
+from Gradio_UI import GradioUI
 
 
+# Below is an example of a tool that does nothing. Amaze us with your creativity!
 @tool
 def my_custom_tool(
     arg1: str, arg2: int
@@ -42,7 +44,6 @@ def get_current_time_in_timezone(timezone: str) -> str:
         return f"Error fetching time for timezone '{timezone}': {str(e)}"
 
 
-# Code snippet 3
 final_answer = FinalAnswerTool()
 model = InferenceClientModel(
     max_tokens=2096,
@@ -51,10 +52,14 @@ model = InferenceClientModel(
     custom_role_conversions=None,
 )
 
+
+# Import tool from Hub
+image_generation_tool = load_tool("agents-course/text-to-image", trust_remote_code=True)
+
+# Load system prompt from prompt.yaml file
 with open("prompts.yaml", "r") as stream:
     prompt_templates = yaml.safe_load(stream)
 
-# We're creating our CodeAgent
 agent = CodeAgent(
     model=model,
     tools=[final_answer],  # add your tools here (don't remove final_answer)
@@ -64,7 +69,8 @@ agent = CodeAgent(
     planning_interval=None,
     name=None,
     description=None,
-    prompt_templates=prompt_templates,
+    prompt_templates=prompt_templates,  # Pass system prompt to CodeAgent
 )
+
 
 GradioUI(agent).launch()
