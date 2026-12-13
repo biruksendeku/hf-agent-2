@@ -14,18 +14,54 @@ from tools.final_answer import FinalAnswerTool
 from Gradio_UI import GradioUI
 
 
-# Below is an example of a tool that does nothing. Amaze us with your creativity!
 @tool
-def my_custom_tool(
-    arg1: str, arg2: int
-) -> str:  # it's important to specify the return type
-    # Keep this format for the tool description / args description but feel free to modify the tool
-    """A tool that does nothing yet
+def calculator(number1: float, number2: float, operation: str) -> str:
+    """Perform a basic arithmetic calculation.
     Args:
-        arg1: the first argument
-        arg2: the second argument
+        number1: The first number.
+        number2: The second number.
+        operation: The operation to perform: add, subtract, multiply, or divide.
     """
-    return "What magic will you build ?"
+    if operation == "add":
+        result = number1 + number2
+    elif operation == "subtract":
+        result = number1 - number2
+    elif operation == "multiply":
+        result = number1 * number2
+    elif operation == "divide":
+        if number2 == 0:
+            return "Error: Cannot divide by zero."
+        result = number1 / number2
+    else:
+        return "Error: Operation must be add, subtract, multiply, or divide."
+
+    return str(result)
+
+
+@tool
+def search(query: str) -> str:
+    """Return a predefined set of sample search results for any query.
+    Args:
+        query: The search query.
+    """
+    results = [
+        "Result 1: Introduction to the topic",
+        "Result 2: A practical guide and examples",
+        "Result 3: Further resources and references",
+    ]
+    return f"Predefined results for '{query}':\n" + "\n".join(results)
+
+
+@tool
+def get_weather(location: str) -> str:
+    """Return a generic demo weather report without calling a weather API.
+    Args:
+        location: The city or location to report weather for.
+    """
+    return (
+        f"Demo weather for {location}: 22°C, partly cloudy, with light winds. "
+        "This is sample data, not a live forecast."
+    )
 
 
 @tool
@@ -62,7 +98,12 @@ with open("prompts.yaml", "r") as stream:
 
 agent = CodeAgent(
     model=model,
-    tools=[final_answer],  # add your tools here (don't remove final_answer)
+    tools=[
+        final_answer,
+        calculator,
+        search,
+        get_weather,
+    ],  # add your tools here (don't remove final_answer)
     max_steps=6,
     verbosity_level=1,
     grammar=None,
