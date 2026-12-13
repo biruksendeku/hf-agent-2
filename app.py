@@ -67,6 +67,18 @@ def search(query: str) -> str:
 
 
 @tool
+def get_weather(location: str) -> str:
+    """Return a generic demo weather report without calling a weather API.
+    Args:
+        location: The city or location to report weather for.
+    """
+    return (
+        f"Demo weather for {location}: 22°C, partly cloudy, with light winds. "
+        "This is sample data, not a live forecast."
+    )
+
+
+@tool
 def get_current_time_in_timezone(timezone: str) -> str:
     """A tool that fetches the current local time in a specified timezone.
     Args:
@@ -100,7 +112,7 @@ with open("prompts.yaml", "r") as stream:
 
 agent = CodeAgent(
     model=model,
-    tools=[final_answer, calculator, search],  # add your tools here (don't remove final_answer)
+    tools=[final_answer, calculator, search, get_weather],  # add your tools here (don't remove final_answer)
     max_steps=6,
     verbosity_level=1,
     grammar=None,
