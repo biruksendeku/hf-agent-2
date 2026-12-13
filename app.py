@@ -29,6 +29,30 @@ def my_custom_tool(
 
 
 @tool
+def calculator(number1: float, number2: float, operation: str) -> str:
+    """Perform a basic arithmetic calculation.
+    Args:
+        number1: The first number.
+        number2: The second number.
+        operation: The operation to perform: add, subtract, multiply, or divide.
+    """
+    if operation == "add":
+        result = number1 + number2
+    elif operation == "subtract":
+        result = number1 - number2
+    elif operation == "multiply":
+        result = number1 * number2
+    elif operation == "divide":
+        if number2 == 0:
+            return "Error: Cannot divide by zero."
+        result = number1 / number2
+    else:
+        return "Error: Operation must be add, subtract, multiply, or divide."
+
+    return str(result)
+
+
+@tool
 def get_current_time_in_timezone(timezone: str) -> str:
     """A tool that fetches the current local time in a specified timezone.
     Args:
@@ -62,7 +86,7 @@ with open("prompts.yaml", "r") as stream:
 
 agent = CodeAgent(
     model=model,
-    tools=[final_answer],  # add your tools here (don't remove final_answer)
+    tools=[final_answer, calculator],  # add your tools here (don't remove final_answer)
     max_steps=6,
     verbosity_level=1,
     grammar=None,
