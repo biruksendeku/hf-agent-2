@@ -53,6 +53,20 @@ def calculator(number1: float, number2: float, operation: str) -> str:
 
 
 @tool
+def search(query: str) -> str:
+    """Return a predefined set of sample search results for any query.
+    Args:
+        query: The search query.
+    """
+    results = [
+        "Result 1: Introduction to the topic",
+        "Result 2: A practical guide and examples",
+        "Result 3: Further resources and references",
+    ]
+    return f"Predefined results for '{query}':\n" + "\n".join(results)
+
+
+@tool
 def get_current_time_in_timezone(timezone: str) -> str:
     """A tool that fetches the current local time in a specified timezone.
     Args:
@@ -86,7 +100,7 @@ with open("prompts.yaml", "r") as stream:
 
 agent = CodeAgent(
     model=model,
-    tools=[final_answer, calculator],  # add your tools here (don't remove final_answer)
+    tools=[final_answer, calculator, search],  # add your tools here (don't remove final_answer)
     max_steps=6,
     verbosity_level=1,
     grammar=None,
